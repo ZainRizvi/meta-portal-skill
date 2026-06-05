@@ -18,18 +18,6 @@ Use the **portal-samples** repo as the template:
 
 The fastest start is to copy that repo's `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`, `gradle/libs.versions.toml`, and `ui/theme/` into your new project, then build from there.
 
-## Real-world reference: portal-games
-
-A second reference, beyond the official sample, lives locally at `~/code/portal/games` (not yet on GitHub — push the user's repo when they're ready). It's a real Portal app that goes further than the official sample:
-
-- **Multi-screen Compose Navigation** (Jetpack `navigation-compose`) — home screen with game tiles → individual game screens. Use as a pattern for any Portal app that needs more than one screen.
-- **Animation state machine** for turn-based game flow (idle → rolling → walking → climbing/sliding → won). See `app/src/main/java/com/example/portalgames/games/snakes/SnakesAndLaddersScreen.kt`.
-- **Path-following pawn animation** using Compose `Animatable<Float>` interpolating fractional square indices, with a parallel `directRoutes` state for ladder/snake "shortcut" animations that diverge from the board path.
-- **2D pseudo-3D rendering** in Compose (Canvas + sprite images + `graphicsLayer` transforms) — see the polished 2D version on `main`.
-- **Real 3D rendering** with SceneView/Filament — see the `3d-rewrite` branch. Demonstrates `Scene { }` setup, procedural geometry (CubeNode/CylinderNode/SphereNode), glTF model loading (`createModelInstance`, `scaleToUnits`), overhead camera, and lighting.
-
-When asked to build a multi-screen, animated, or 3D Portal app, read this repo first — it's the closest production-shaped Portal codebase we have.
-
 ## Dev environment setup
 
 If `./gradlew assembleDebug` fails with "SDK location not found", you need the Android SDK installed. On macOS:

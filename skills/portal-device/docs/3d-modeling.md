@@ -20,7 +20,6 @@ When to read this: anyone touching SceneView, Filament, or glTF models in a Port
   - [Overhead-camera world→screen axis mapping is not intuitive](#overhead-camera-worldscreen-axis-mapping-is-not-intuitive)
 - [Sourcing CC0 / CC-BY 3D models](#sourcing-cc0--cc-by-3d-models)
 - [Performance notes](#performance-notes)
-- [Reference: working code](#reference-working-code)
 
 ## Validate the foundation before going deep
 
@@ -212,7 +211,7 @@ val cameraNode = rememberCameraNode(engine) {
 }
 ```
 
-For the portal-games project the empirical mapping with that camera ended up: world +X → screen LEFT, world +Z → screen UP. Other camera configurations will differ — verify your own.
+As a concrete data point: with the camera config above, the empirical mapping observed on Portal was world +X → screen LEFT, world +Z → screen UP. Other camera configurations will differ — verify your own.
 
 ## Sourcing CC0 / CC-BY 3D models
 
@@ -224,9 +223,6 @@ For the portal-games project the empirical mapping with that camera ended up: wo
 ## Performance notes
 
 - Filament native libs add ~5–10 MB to APK size. The "Unable to strip the following libraries" warning during build is expected (`libfilament-jni.so`, `libgltfio-jni.so`, etc.).
-- Each ModelNode (especially with glTF + autoAnimate) costs draw calls and CPU time for skinning. The portal-games 3D scene renders ~100 board tiles + ~10 snakes + ~11 ladders + 2 pawn models + 1 dice + lights smoothly on Portal+. Going much beyond that may need profiling.
+- Each ModelNode (especially with glTF + autoAnimate) costs draw calls and CPU time for skinning. As a data point: ~100 procedural CubeNode tiles + ~30 glTF ModelNodes + a few hundred procedural SphereNodes/CylinderNodes + 2 directional lights renders smoothly on Portal+. Going much beyond that may need profiling.
 - Use the hzdb Perfetto trace tools (`mcp__hzdb__capture_perfetto_trace` etc.) to profile if you see frame drops.
 
-## Reference: working code
-
-The `3d-rewrite` branch of `~/code/portal/games` has a complete working 3D Snakes & Ladders scene: 10×10 board (procedural CubeNode tiles), procedural ladders (CylinderNode rails + rungs stretching FROM→TO), procedural snake bodies (chain of tapering SphereNodes) with glTF heads (autoAnimate=false), animated dice cube with face dots, overhead camera, 2 directional lights, full game-state machine wired to the 3D nodes. See `app/src/main/java/com/example/portalgames/games/snakes/SnakesAndLaddersScreen.kt`.
