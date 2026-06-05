@@ -18,6 +18,18 @@ Use the **portal-samples** repo as the template:
 
 The fastest start is to copy that repo's `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`, `gradle/libs.versions.toml`, and `ui/theme/` into your new project, then build from there.
 
+## Real-world reference: portal-games
+
+A second reference, beyond the official sample, lives locally at `~/code/portal/games` (not yet on GitHub — push the user's repo when they're ready). It's a real Portal app that goes further than the official sample:
+
+- **Multi-screen Compose Navigation** (Jetpack `navigation-compose`) — home screen with game tiles → individual game screens. Use as a pattern for any Portal app that needs more than one screen.
+- **Animation state machine** for turn-based game flow (idle → rolling → walking → climbing/sliding → won). See `app/src/main/java/com/example/portalgames/games/snakes/SnakesAndLaddersScreen.kt`.
+- **Path-following pawn animation** using Compose `Animatable<Float>` interpolating fractional square indices, with a parallel `directRoutes` state for ladder/snake "shortcut" animations that diverge from the board path.
+- **2D pseudo-3D rendering** in Compose (Canvas + sprite images + `graphicsLayer` transforms) — see the polished 2D version on `main`.
+- **Real 3D rendering** with SceneView/Filament — see the `3d-rewrite` branch. Demonstrates `Scene { }` setup, procedural geometry (CubeNode/CylinderNode/SphereNode), glTF model loading (`createModelInstance`, `scaleToUnits`), overhead camera, and lighting.
+
+When asked to build a multi-screen, animated, or 3D Portal app, read this repo first — it's the closest production-shaped Portal codebase we have.
+
 ## Dev environment setup
 
 If `./gradlew assembleDebug` fails with "SDK location not found", you need the Android SDK installed. On macOS:
@@ -103,6 +115,26 @@ for (index in disks.indices.reversed()) {
 **Fix:** either add `implementation("androidx.compose.material:material-icons-extended:<version>")`, or — for 1–3 icons total — just use Unicode/emoji inside `Text(...)`. The latter avoids ~10 MB of icon resources.
 
 → More: [docs/material3-icons.md](docs/material3-icons.md)
+
+### `adb shell input tap` doesn't reliably hit Compose IconButtons on Portal
+
+**Symptom:** scripted `adb shell input tap X Y` taps land inside a Compose button's visual bounds but the button never fires — confirmed by screenshots before/after showing no state change. Burns iteration cycles when verifying UI changes from CLI.
+
+**Non-obvious cause:** unclear, but tap injection on Portal's Compose UI seems to require a longer-duration touch than the instant `input tap` provides. Empirically Compose's gesture detector treats the synthesized tap as a moved-during-press cancellation.
+
+**Fix:** use a swipe with identical start and end coordinates plus a long hold duration:
+
+```bash
+adb shell input swipe <x> <y> <x> <y> 200
+```
+
+The 200ms hold reliably registers as a tap on Compose buttons, IconButtons, and clickable Cards. (Real finger taps on the device always work — this is a CLI-only issue.)
+
+## Building 3D scenes (SceneView / Filament)
+
+Portal renders 3D scenes well via SceneView + Filament. There's a body of non-obvious gotchas around camera framing, model loading, and glTF scaling.
+
+→ See [docs/3d-modeling.md](docs/3d-modeling.md) before starting any SceneView work on Portal.
 
 ## hzdb MCP — your Portal toolbelt
 

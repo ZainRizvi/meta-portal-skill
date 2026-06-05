@@ -24,6 +24,8 @@ skills/portal-device/
     sideload.md
     material3-icons.md
     hzdb-mcp.md
+    3d-modeling.md  # SceneView/Filament/glTF gotchas. Read before any 3D work on Portal.
+    NOTES.md        # Open questions / unresolved oddities.
 ```
 
 ## Canonical example app

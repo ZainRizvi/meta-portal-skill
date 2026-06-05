@@ -4,4 +4,4 @@ Use this file to park observations that aren't yet a confirmed "lesson" — thin
 
 ## Open
 
-- `adb shell input tap <x> <y>` on a Portal sometimes doesn't register a Compose `IconButton` hit, even when the coords appear inside the button's visual bounds. Not yet root-caused. Workaround: physical tap on the device.
+_(none currently)_
