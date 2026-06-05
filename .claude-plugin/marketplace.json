@@ -1,0 +1,18 @@
+{
+  "name": "meta-portal-skill",
+  "owner": {
+    "name": "Zain Rizvi",
+    "url": "https://github.com/ZainRizvi"
+  },
+  "metadata": {
+    "description": "Skill for building Android apps for Meta Portal devices.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "meta-portal-skill",
+      "source": "./",
+      "description": "The portal-device skill: SDK setup, sideloading, design constraints, hzdb MCP usage, and hard-won lessons."
+    }
+  ]
+}

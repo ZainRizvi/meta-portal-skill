@@ -1,0 +1,11 @@
+{
+  "name": "meta-portal-skill",
+  "version": "0.1.0",
+  "description": "Skill and reference docs for building Android apps for Meta Portal devices (touch and TV). Covers SDK setup, sideloading, Portal-specific design constraints, and hzdb MCP usage.",
+  "author": {
+    "name": "Zain Rizvi",
+    "url": "https://github.com/ZainRizvi"
+  },
+  "homepage": "https://github.com/ZainRizvi/meta-portal-skill",
+  "license": "MIT"
+}
